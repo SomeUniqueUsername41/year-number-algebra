@@ -116,9 +116,9 @@
         const diff = x - yearNum;
 
         if (diff > 0) {
-          return `(${variable} - ${diff} years)`;
+          return `(${variable} - ${diff})`;
         } else if (diff < 0) {
-          return `(${variable} + ${Math.abs(diff)} years)`;
+          return `(${variable} + ${Math.abs(diff)})`;
         } else {
           return `(${variable} = ${x})`;
         }
