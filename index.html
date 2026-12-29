@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -40,6 +41,14 @@
       margin-bottom: 10px;
       width: 100%;
       font-size: 18px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -90,6 +99,11 @@
       <option value="33">33</option>
     </select>
 
+    <label class="checkbox-label">
+      <input type="checkbox" id="addition-mode">
+      Enable addition output
+    </label>
+
     <textarea id="output-1" readonly></textarea>
 
     <label for="input">Enter text with year numbers:</label>
@@ -101,6 +115,7 @@
     const input = document.getElementById("input");
     const select1 = document.getElementById("select-1");
     const output1 = document.getElementById("output-1");
+    const additionMode = document.getElementById("addition-mode");
     const variable = "𝑥";
 
     function updateOutput() {
@@ -111,10 +126,20 @@
         return;
       }
 
-      const x = 2000 + parseInt(select1.value, 10);
+      const selectedDifference = parseInt(select1.value, 10);
+
+      const x = additionMode.checked
+        ? selectedDifference
+        : 2000 + selectedDifference;
 
       let outputText = inputText.replace(/\b\d{4}\b/g, match => {
         const yearNum = parseInt(match, 10);
+
+        if (additionMode.checked) {
+          const baseYear = yearNum - x;
+          return `(${baseYear} + ${variable})`;
+        }
+
         const diff = x - yearNum;
 
         if (diff > 0) {
@@ -132,6 +157,7 @@
 
     input.addEventListener("input", updateOutput);
     select1.addEventListener("change", updateOutput);
+    additionMode.addEventListener("change", updateOutput);
 
     updateOutput();
   </script>
